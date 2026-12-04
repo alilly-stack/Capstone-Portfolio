@@ -11,6 +11,7 @@
       --bg-nebula: #11162b;
       --card-bg: rgba(22, 28, 56, 0.85);
       --accent-purple: #9d4edd;
+      --accent-purple-dark: #6c2bd9;
       --accent-cyan: #00f5d4;
       --text-main: #f0f4ff;
       --text-muted: #a5b1d2;
@@ -59,7 +60,6 @@
       font-size: 1.3rem;
       font-weight: 700;
       color: var(--accent-cyan);
-      text-decoration: none;
       letter-spacing: 1px;
     }
 
@@ -128,13 +128,15 @@
       border-radius: 20px;
       cursor: pointer;
       font-size: 0.9rem;
+      font-weight: 500;
       transition: all 0.25s ease;
     }
 
     .filter-btn:hover,
     .filter-btn.active {
-      background: var(--accent-purple);
-      border-color: var(--accent-purple);
+      background: var(--accent-purple-dark);
+      color: #ffffff;
+      border-color: var(--accent-cyan);
       box-shadow: 0 0 12px rgba(157, 78, 221, 0.5);
     }
 
@@ -237,12 +239,12 @@
 
   <!-- Navigation Bar -->
   <header>
-    <nav>
-      <a href="index.html" class="logo">✦ My Portfolio</a>
+    <nav aria-label="Main Navigation">
+      <span class="logo">✦ My Portfolio</span>
       <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
-        <li><a href="projects.html" class="active">Projects</a></li>
-        <li><a href="https://github.com/alilly-stack" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+        <li><a href="projects.html" class="active" aria-current="page">Projects</a></li>
+        <li><a href="https://github.com/alilly-stack" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (opens in a new tab)">GitHub ↗</a></li>
       </ul>
     </nav>
   </header>
@@ -258,11 +260,11 @@
     </section>
 
     <!-- Project Filter Buttons -->
-    <div class="filter-bar">
-      <button class="filter-btn active" onclick="filterProjects('all', this)">All Projects</button>
-      <button class="filter-btn" onclick="filterProjects('capstone', this)">Capstone</button>
-      <button class="filter-btn" onclick="filterProjects('html-css', this)">HTML & CSS</button>
-      <button class="filter-btn" onclick="filterProjects('responsive', this)">Responsive Design</button>
+    <div class="filter-bar" role="group" aria-label="Filter projects by category">
+      <button type="button" class="filter-btn active" aria-pressed="true" onclick="filterProjects('all', this)">All Projects</button>
+      <button type="button" class="filter-btn" aria-pressed="false" onclick="filterProjects('capstone', this)">Capstone</button>
+      <button type="button" class="filter-btn" aria-pressed="false" onclick="filterProjects('html-css', this)">HTML & CSS</button>
+      <button type="button" class="filter-btn" aria-pressed="false" onclick="filterProjects('responsive', this)">Responsive Design</button>
     </div>
 
     <!-- Project Cards -->
@@ -277,7 +279,7 @@
             My multi-page personal portfolio website built to showcase coursework, responsive design skills, and completed web development projects.
           </p>
         </div>
-        <a href="https://github.com/alilly-stack/Capstone-Portfolio" target="_blank" rel="noopener noreferrer" class="project-link">
+        <a href="https://github.com/alilly-stack/Capstone-Portfolio" target="_blank" rel="noopener noreferrer" aria-label="View Capstone Portfolio on GitHub (opens in a new tab)" class="project-link">
           View on GitHub ↗
         </a>
       </article>
@@ -291,7 +293,7 @@
             A foundational web development project demonstrating semantic HTML structure, organized page layout, and clean multi-section content formatting.
           </p>
         </div>
-        <a href="https://github.com/alilly-stack/Milestone-2" target="_blank" rel="noopener noreferrer" class="project-link">
+        <a href="https://github.com/alilly-stack/Milestone-2" target="_blank" rel="noopener noreferrer" aria-label="View Milestone 2 on GitHub (opens in a new tab)" class="project-link">
           View on GitHub ↗
         </a>
       </article>
@@ -305,7 +307,7 @@
             An enhanced, mobile-friendly web project featuring custom CSS styling, visual hierarchy, and responsive design principles that adapt across desktop and mobile screens.
           </p>
         </div>
-        <a href="https://github.com/alilly-stack/Project-Milestone-2-Styled-Responsive" target="_blank" rel="noopener noreferrer" class="project-link">
+        <a href="https://github.com/alilly-stack/Project-Milestone-2-Styled-Responsive" target="_blank" rel="noopener noreferrer" aria-label="View Project Milestone 2: Styled and Responsive on GitHub (opens in a new tab)" class="project-link">
           View on GitHub ↗
         </a>
       </article>
@@ -315,15 +317,19 @@
 
   <!-- Footer -->
   <footer>
-    <p>&copy; 2026 My Portfolio | <a href="https://github.com/alilly-stack" target="_blank" rel="noopener noreferrer">GitHub (@alilly-stack)</a></p>
+    <p>&copy; 2026 My Portfolio | <a href="https://github.com/alilly-stack" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile @alilly-stack (opens in a new tab)">GitHub (@alilly-stack)</a></p>
   </footer>
 
   <!-- Interactive Filter Script -->
   <script>
     function filterProjects(category, clickedBtn) {
       const buttons = document.querySelectorAll('.filter-btn');
-      buttons.forEach(btn => btn.classList.remove('active'));
+      buttons.forEach(btn => {
+        btn.classList.remove('active');
+        btn.setAttribute('aria-pressed', 'false');
+      });
       clickedBtn.classList.add('active');
+      clickedBtn.setAttribute('aria-pressed', 'true');
 
       const cards = document.querySelectorAll('.project-card');
       cards.forEach(card => {

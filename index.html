@@ -11,6 +11,7 @@
       --bg-nebula: #11162b;
       --card-bg: rgba(22, 28, 56, 0.85);
       --accent-purple: #9d4edd;
+      --accent-purple-dark: #6c2bd9;
       --accent-cyan: #00f5d4;
       --text-main: #f0f4ff;
       --text-muted: #a5b1d2;
@@ -59,7 +60,6 @@
       font-size: 1.3rem;
       font-weight: 700;
       color: var(--accent-cyan);
-      text-decoration: none;
       letter-spacing: 1px;
     }
 
@@ -140,7 +140,7 @@
 
     .btn-primary {
       text-decoration: none;
-      background: var(--accent-purple);
+      background: var(--accent-purple-dark);
       color: #ffffff;
       padding: 0.75rem 1.6rem;
       border-radius: 8px;
@@ -229,12 +229,12 @@
 
   <!-- Navigation Bar -->
   <header>
-    <nav>
-      <a href="index.html" class="logo">✦ My Portfolio</a>
+    <nav aria-label="Main Navigation">
+      <span class="logo">✦ My Portfolio</span>
       <ul class="nav-links">
-        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="index.html" class="active" aria-current="page">Home</a></li>
         <li><a href="projects.html">Projects</a></li>
-        <li><a href="https://github.com/alilly-stack" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+        <li><a href="https://github.com/alilly-stack" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (opens in a new tab)">GitHub ↗</a></li>
       </ul>
     </nav>
   </header>
@@ -249,7 +249,7 @@
       </p>
       <div class="hero-buttons">
         <a href="projects.html" class="btn-primary">View My Projects</a>
-        <a href="https://github.com/alilly-stack" target="_blank" rel="noopener noreferrer" class="btn-secondary">Visit My GitHub ↗</a>
+        <a href="https://github.com/alilly-stack" target="_blank" rel="noopener noreferrer" aria-label="Visit my GitHub profile (opens in a new tab)" class="btn-secondary">Visit My GitHub ↗</a>
       </div>
     </section>
 
@@ -271,7 +271,7 @@
 
   <!-- Footer -->
   <footer>
-    <p>&copy; 2026 My Portfolio | <a href="https://github.com/alilly-stack" target="_blank" rel="noopener noreferrer">GitHub (@alilly-stack)</a></p>
+    <p>&copy; 2026 My Portfolio | <a href="https://github.com/alilly-stack" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile @alilly-stack (opens in a new tab)">GitHub (@alilly-stack)</a></p>
   </footer>
 
 </body>
