@@ -1,104 +1,53 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Selected student coursework projects in web development, spreadsheets, and research.">
-  <title>Student Portfolio | Projects</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Selected coursework and projects in my student portfolio.">
+  <title>My Portfolio | Projects</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="index.html">Student<span>Portfolio</span></a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
-        <span aria-hidden="true">☰</span> <span>Menu</span>
-      </button>
-      <nav class="site-nav" id="primary-navigation" aria-label="Main navigation">
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="projects.html" aria-current="page">Projects</a></li>
-        </ul>
-      </nav>
-    </div>
+    <a class="brand" href="index.html">MY <span>UNIVERSE</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a aria-current="page" href="projects.html">Projects</a>
+    </nav>
   </header>
-
-  <main id="main-content" class="container page-main">
-    <header class="page-intro">
-      <p class="eyebrow">Selected coursework</p>
-      <h1>Projects and practice</h1>
-      <p>These examples represent different kinds of work completed during my studies. Use the filters to view projects by area.</p>
-    </header>
-
-    <section aria-labelledby="project-list-title">
-      <h2 id="project-list-title" class="visually-hidden">Project list</h2>
-      <div class="filter-area">
-        <p class="filter-label" id="filter-instructions">Filter projects:</p>
-        <div class="filter-controls" role="group" aria-labelledby="filter-instructions">
-          <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All projects</button>
-          <button class="filter-button" type="button" data-filter="web" aria-pressed="false">Web development</button>
-          <button class="filter-button" type="button" data-filter="digital" aria-pressed="false">Digital tools</button>
-          <button class="filter-button" type="button" data-filter="research" aria-pressed="false">Research and writing</button>
-        </div>
-        <p class="filter-status" id="filter-status" role="status" aria-live="polite">Showing all 3 projects.</p>
-      </div>
-
-      <div class="project-grid" id="project-grid">
-        <article class="project-card" data-category="web">
-          <div class="project-topline"><span class="project-type">Web development</span><span class="project-index">01</span></div>
-          <h2>Multi-page astronomy website</h2>
-          <p class="project-summary">A course website built around astronomy topics, with separate home, discoveries, and contact pages.</p>
-          <h3>Work completed</h3>
-          <ul>
-            <li>Structured pages with semantic HTML and shared navigation.</li>
-            <li>Applied a consistent visual style and responsive CSS layout.</li>
-            <li>Created a contact form with client-side validation and inline feedback.</li>
-          </ul>
-          <p class="skills-line"><strong>Skills practiced:</strong> HTML, CSS, page structure, accessibility, JavaScript form validation.</p>
-        </article>
-
-        <article class="project-card" data-category="digital">
-          <div class="project-topline"><span class="project-type">Digital tools</span><span class="project-index">02</span></div>
-          <h2>Vendor procurement audit spreadsheet</h2>
-          <p class="project-summary">A spreadsheet coursework task focused on reviewing vendor and procurement information in an organized workbook.</p>
-          <h3>Work completed</h3>
-          <ul>
-            <li>Worked with spreadsheet data and formulas to support the audit task.</li>
-            <li>Reviewed the workbook layout and checked that the finished file was ready to use in a spreadsheet application.</li>
-            <li>Prepared the workbook for submission and review.</li>
-          </ul>
-          <p class="skills-line"><strong>Skills practiced:</strong> spreadsheet organization, formulas, data review, file preparation.</p>
-        </article>
-
-        <article class="project-card" data-category="research">
-          <div class="project-topline"><span class="project-type">Research and writing</span><span class="project-index">03</span></div>
-          <h2>Environmental science case study</h2>
-          <p class="project-summary">A course assignment examining the Flint water crisis using the assigned Introduction to Environmental Science textbook as a learning resource.</p>
-          <h3>Work completed</h3>
-          <ul>
-            <li>Used course reading to support an environmental science assignment.</li>
-            <li>Organized information around a real-world environmental issue.</li>
-            <li>Practiced connecting course concepts with a documented case study.</li>
-          </ul>
-          <p class="skills-line"><strong>Skills practiced:</strong> reading comprehension, research, source use, written communication.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="reflection-panel" aria-labelledby="reflection-title">
-      <p class="eyebrow">Reflection</p>
-      <h2 id="reflection-title">What I am working toward</h2>
-      <p>These projects have helped me see how planning, testing, and revision improve the quality of a finished assignment. My next step is to keep improving the accessibility and usability of my web projects while adding more examples to this portfolio.</p>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>Student Portfolio · Capstone working draft</p>
-      <a href="index.html">Back to home</a>
+  <main id="main" class="content-section projects-page">
+    <p class="eyebrow">MY WORK</p>
+    <h1>Projects in my orbit</h1>
+    <p class="lead">A selection of coursework that represents skills I have been practicing. Use the filters to explore different areas.</p>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="filter-button" type="button" data-filter="web" aria-pressed="false">Web design</button>
+      <button class="filter-button" type="button" data-filter="research" aria-pressed="false">Research</button>
+      <button class="filter-button" type="button" data-filter="data" aria-pressed="false">Data</button>
     </div>
-  </footer>
+    <p id="filter-status" class="filter-status" aria-live="polite">Showing all 3 projects.</p>
+    <div class="project-grid">
+      <article class="project-card" data-category="web">
+        <div class="project-icon" aria-hidden="true">✦</div><p class="card-tag">WEB DESIGN</p>
+        <h2>Multi-page Website</h2>
+        <p>A responsive website project using HTML, CSS, and JavaScript to create clear navigation and interactive page features.</p>
+      </article>
+      <article class="project-card" data-category="data">
+        <div class="project-icon" aria-hidden="true">▦</div><p class="card-tag">DATA & SPREADSHEETS</p>
+        <h2>Procurement Audit</h2>
+        <p>A spreadsheet-based coursework project focused on organizing vendor information and reviewing purchasing data.</p>
+      </article>
+      <article class="project-card" data-category="research">
+        <div class="project-icon" aria-hidden="true">◎</div><p class="card-tag">RESEARCH</p>
+        <h2>Environmental Science</h2>
+        <p>A research assignment exploring an environmental issue, its effects, and the importance of evidence-based solutions.</p>
+      </article>
+    </div>
+    <p class="note">These project summaries describe coursework areas. Update them with your final project details before submitting if needed.</p>
+  </main>
+  <footer><p>© 2026 My Portfolio · Made with curiosity</p></footer>
 </body>
 </html>
