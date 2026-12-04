@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A student portfolio featuring web development, spreadsheet, and research coursework.">
+  <title>Student Portfolio | Home</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">Student<span>Portfolio</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+        <span aria-hidden="true">☰</span> <span>Menu</span>
+      </button>
+      <nav class="site-nav" id="primary-navigation" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="projects.html">Projects</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="container hero-content">
+        <p class="eyebrow">Learning by building</p>
+        <h1>Welcome to my <span>portfolio.</span></h1>
+        <p class="hero-lead">This portfolio brings together selected coursework and practice projects that show my progress with web development, digital tools, research, and communication.</p>
+        <div class="hero-actions">
+          <a class="button" href="projects.html">Explore my projects</a>
+          <a class="text-link" href="#about">About this portfolio <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <div class="hero-orbit orbit-one" aria-hidden="true"></div>
+      <div class="hero-orbit orbit-two" aria-hidden="true"></div>
+    </section>
+
+    <section class="section container" id="about" aria-labelledby="about-title">
+      <div class="section-heading">
+        <p class="eyebrow">About</p>
+        <h2 id="about-title">A work in progress, built one project at a time.</h2>
+      </div>
+      <div class="about-layout">
+        <div>
+          <p>I am developing practical skills through class assignments and hands-on projects. I use each project to practice planning, organizing information, solving problems, and improving the final result.</p>
+          <p>This site is a working draft for peer review. The project descriptions focus on the goals, tools, and skills practiced in each piece of coursework.</p>
+        </div>
+        <aside class="info-card" aria-labelledby="focus-title">
+          <h3 id="focus-title">Current learning focus</h3>
+          <ul class="check-list">
+            <li>Building structured HTML pages</li>
+            <li>Styling responsive layouts with CSS</li>
+            <li>Adding useful JavaScript interactions</li>
+            <li>Presenting information clearly and accessibly</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">What you will find</p>
+          <h2>Three areas of practice</h2>
+          <p>My coursework gives me opportunities to work with different tools and ways of communicating information.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="feature-number" aria-hidden="true">01</span>
+            <h3>Web development</h3>
+            <p>Creating multi-page websites with semantic HTML, responsive CSS, and JavaScript behavior.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-number" aria-hidden="true">02</span>
+            <h3>Digital tools</h3>
+            <p>Working with spreadsheets, formulas, and organized information to complete coursework tasks.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-number" aria-hidden="true">03</span>
+            <h3>Research and writing</h3>
+            <p>Using course materials to explain topics, organize evidence, and communicate ideas.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container closing-section">
+      <div>
+        <p class="eyebrow">Take a look</p>
+        <h2>See the work behind the learning.</h2>
+        <p>Visit the projects page to review selected examples and the skills each one helped me practice.</p>
+      </div>
+      <a class="button" href="projects.html">View projects</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Student Portfolio · Capstone working draft</p>
+      <a href="projects.html">View projects</a>
+    </div>
+  </footer>
+</body>
+</html>
