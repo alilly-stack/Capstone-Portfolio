@@ -1,46 +1,278 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="A galaxy-themed student portfolio showcasing coursework and projects.">
-  <title>My Portfolio | Home</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home | Portfolio</title>
+  <style>
+    /* Galaxy Theme Styling */
+    :root {
+      --bg-space: #070913;
+      --bg-nebula: #11162b;
+      --card-bg: rgba(22, 28, 56, 0.85);
+      --accent-purple: #9d4edd;
+      --accent-cyan: #00f5d4;
+      --text-main: #f0f4ff;
+      --text-muted: #a5b1d2;
+      --border-glow: rgba(157, 78, 221, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-space);
+      background-image: 
+        radial-gradient(circle at 15% 25%, rgba(157, 78, 221, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(0, 245, 212, 0.12) 0%, transparent 45%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.6;
+    }
+
+    /* Top Navigation Bar */
+    header {
+      background: rgba(7, 9, 19, 0.92);
+      border-bottom: 1px solid var(--border-glow);
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(8px);
+    }
+
+    nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      text-decoration: none;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--accent-cyan);
+    }
+
+    /* Main Content Container */
+    main {
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 3rem 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border-glow);
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(157, 78, 221, 0.2);
+      margin-bottom: 3rem;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--accent-cyan);
+      border: 1px solid rgba(0, 245, 212, 0.4);
+      padding: 0.35rem 1rem;
+      border-radius: 20px;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto 2rem;
+      font-size: 1.1rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn-primary {
+      text-decoration: none;
+      background: var(--accent-purple);
+      color: #ffffff;
+      padding: 0.75rem 1.6rem;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: all 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 0 18px rgba(157, 78, 221, 0.7);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      text-decoration: none;
+      background: transparent;
+      color: var(--accent-cyan);
+      border: 1px solid var(--accent-cyan);
+      padding: 0.75rem 1.6rem;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: all 0.25s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--accent-cyan);
+      color: var(--bg-space);
+    }
+
+    /* Skills / Highlights Grid */
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .highlight-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-glow);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .highlight-card h2 {
+      font-size: 1.2rem;
+      color: var(--accent-cyan);
+      margin-bottom: 0.5rem;
+    }
+
+    .highlight-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      background: rgba(7, 9, 19, 0.95);
+      border-top: 1px solid var(--border-glow);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 3rem;
+    }
+
+    footer a {
+      color: var(--accent-cyan);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      nav {
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+      .hero h1 {
+        font-size: 2.1rem;
+      }
+    }
+  </style>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <a class="brand" href="index.html">MY <span>UNIVERSE</span></a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    <nav id="site-nav" class="site-nav" aria-label="Main navigation">
-      <a aria-current="page" href="index.html">Home</a>
-      <a href="projects.html">Projects</a>
+
+  <!-- Navigation Bar -->
+  <header>
+    <nav>
+      <a href="index.html" class="logo">✦ My Portfolio</a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="https://github.com/alilly-stack" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+      </ul>
     </nav>
   </header>
-  <main id="main">
+
+  <!-- Main Content -->
+  <main>
     <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">WELCOME TO MY PORTFOLIO</p>
-        <h1>Exploring ideas, <span>one project at a time.</span></h1>
-        <p class="lead">This portfolio is a collection of my learning, creativity, and progress. Like the universe, there is always something new to discover.</p>
-        <a class="button-link" href="projects.html">Explore my projects</a>
-      </div>
-      <div class="planet-art" role="img" aria-label="Decorative illustration of a glowing purple planet with rings">
-        <div class="planet"></div><div class="orbit"></div>
+      <span class="hero-badge">Web Development Portfolio</span>
+      <h1>Welcome to My Capstone Portfolio</h1>
+      <p>
+        Hi! I'm building clean, responsive, and user-friendly websites with HTML, CSS, and JavaScript. Explore my coursework milestones and web development projects below.
+      </p>
+      <div class="hero-buttons">
+        <a href="projects.html" class="btn-primary">View My Projects</a>
+        <a href="https://github.com/alilly-stack" target="_blank" rel="noopener noreferrer" class="btn-secondary">Visit My GitHub ↗</a>
       </div>
     </section>
-    <section class="content-section">
-      <p class="eyebrow">A LITTLE ABOUT ME</p>
-      <h2>Learning and growing</h2>
-      <p>I am building my skills through hands-on assignments and projects. I enjoy learning how different pieces of technology work together, from organizing information to creating web pages that people can use.</p>
-      <div class="info-grid">
-        <article class="info-card"><h3>Curiosity</h3><p>I like exploring new topics and finding ways to turn ideas into finished work.</p></article>
-        <article class="info-card"><h3>Creativity</h3><p>I use design, color, and layout to make digital projects engaging and easy to navigate.</p></article>
-        <article class="info-card"><h3>Progress</h3><p>Each assignment gives me a chance to practice, improve, and build confidence.</p></article>
+
+    <section class="highlights">
+      <div class="highlight-card">
+        <h2>Semantic HTML</h2>
+        <p>Structuring accessible, well-organized multi-page websites using clean HTML5 standards.</p>
+      </div>
+      <div class="highlight-card">
+        <h2>Custom CSS Styling</h2>
+        <p>Crafting cohesive visual themes, custom color palettes, and modern card layouts.</p>
+      </div>
+      <div class="highlight-card">
+        <h2>Responsive Layouts</h2>
+        <p>Designing flexible grids and mobile-friendly navigation that adapt across all screen sizes.</p>
       </div>
     </section>
   </main>
-  <footer><p>© 2026 My Portfolio · Made with curiosity</p></footer>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 My Portfolio | <a href="https://github.com/alilly-stack" target="_blank" rel="noopener noreferrer">GitHub (@alilly-stack)</a></p>
+  </footer>
+
 </body>
 </html>
