@@ -128,3 +128,25 @@ footer a { color: var(--accent-cyan); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+
+/* About and contact page */
+.about-card, .contact-section {
+  min-width: 0; margin: 0 0 1.5rem; padding: clamp(1.25rem, 4vw, 2rem);
+  background: var(--card-bg); border: 1px solid var(--border-glow); border-radius: 12px;
+}
+.about-card h2, .contact-section h2 { color: var(--accent-cyan); margin-top: 0; }
+.about-card p, .contact-section > p { color: var(--text-muted); }
+.contact-form { display: grid; gap: 1rem; max-width: 680px; }
+.form-field { display: grid; gap: .4rem; }
+.form-field label { font-weight: 700; color: var(--text-main); }
+.form-field input, .form-field textarea {
+  width: 100%; min-width: 0; padding: .75rem; border: 1px solid #a5b1d2; border-radius: 6px;
+  background: #fff; color: #151525; font: inherit;
+}
+.form-field input:focus-visible, .form-field textarea:focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 5px #6c2bd9; }
+.field-error { color: #ffb3b3; font-size: .9rem; min-height: 1.2em; }
+.form-field [aria-invalid="true"] { border: 2px solid #ffb3b3; }
+.submit-button { justify-self: start; border-radius: 8px; }
+.form-note { font-size: .9rem; }
+@media (max-width: 600px) { .submit-button { width: 100%; } }

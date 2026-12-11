@@ -1,0 +1,70 @@
+CAPSTONE PORTFOLIO — ACCESSIBILITY CHECK NOTES
+================================================
+
+Files reviewed:
+- index.html (Home)
+- projects.html (Projects)
+- contact.html (About / Contact)
+- style.css
+- script.js
+
+IMPORTANT: This is a source-code accessibility review, NOT an official WAVE report.
+The three files in this ZIP are local files, and the About / Contact page has not
+been published at the live GitHub Pages address yet. I could not submit the local
+files to the WAVE website from this environment. Therefore, no WAVE error count
+or zero-error result is claimed here.
+
+SOURCE-CODE CHECKS COMPLETED
+----------------------------
+Home:
+- HTML language, page title, viewport, semantic header/nav/main/footer.
+- One main h1 and a skip-to-main-content link.
+- Navigation links have meaningful text and visible keyboard focus styling.
+
+Projects:
+- HTML language, page title, viewport, semantic landmarks, one main h1.
+- Filter controls are real buttons with aria-pressed state.
+- Filter changes update a polite live region; cards are hidden when filtered.
+- Shared CSS includes visible :focus-visible styles for links and buttons.
+
+About / Contact:
+- HTML language, page title, viewport, semantic landmarks, one main h1.
+- Each form field has a visible label and a described error message.
+- Validation reports errors in a live region and focuses the first invalid field.
+- Form is a front-end demonstration only; it does not send messages.
+
+COLOR CONTRAST CALCULATIONS
+---------------------------
+Calculated from the solid CSS foreground/background pairs below. WCAG AA requires
+4.5:1 for normal text and 3:1 for large text.
+- #00F5D4 on #070913: 14.20:1 — passes AA.
+- #F0F4FF on #070913: 18.05:1 — passes AA.
+- #C4CCE0 on #070913: 12.35:1 — passes AA.
+- #FFFFFF on #6C2BD9: 7.03:1 — passes AA.
+- #FFB3B3 on #070913: 11.68:1 — passes AA.
+- #00F5D4 on #11162B: 12.79:1 — passes AA.
+- #FFFFFF on #11162B: 17.90:1 — passes AA.
+- #151525 on #FFFFFF: 18.01:1 — passes AA.
+
+Caveats: These calculations cover the listed solid color pairs only. They do not
+certify text over gradients, background images, transparency, every hover state,
+third-party content, or the complete WCAG 2.1 AA criteria. Keyboard and screen-reader
+checks still need to be performed manually.
+
+OFFICIAL WAVE TEST — REQUIRED AFTER PUBLISHING
+----------------------------------------------
+1. Upload these files to the Capstone-Portfolio GitHub repository and wait for
+   GitHub Pages to publish them.
+2. Open each page in a browser, then run the WAVE browser extension or paste the
+   full page URL into https://wave.webaim.org/ .
+3. Run all three pages separately:
+   Home:         https://alilly-stack.github.io/Capstone-Portfolio/index.html
+   Projects:     https://alilly-stack.github.io/Capstone-Portfolio/projects.html
+   About/Contact:https://alilly-stack.github.io/Capstone-Portfolio/contact.html
+4. Record Errors, Contrast Errors, Alerts, and the page URL for each result.
+5. Fix any reported errors and rescan. Alerts require human review; zero errors
+   alone does not prove full WCAG AA conformance.
+
+WAVE RESULTS: NOT RUN / PENDING LIVE DEPLOYMENT.
+Do not submit this document as proof of a zero-error WAVE scan. Add screenshots or
+recorded results from the actual WAVE scans after the updated site is published.
