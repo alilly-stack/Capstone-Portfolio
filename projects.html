@@ -4,238 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Projects & Coursework | Portfolio</title>
-  <style>
-    /* Galaxy Theme Styling */
-    :root {
-      --bg-space: #070913;
-      --bg-nebula: #11162b;
-      --card-bg: rgba(22, 28, 56, 0.85);
-      --accent-purple: #9d4edd;
-      --accent-purple-dark: #6c2bd9;
-      --accent-cyan: #00f5d4;
-      --text-main: #f0f4ff;
-      --text-muted: #a5b1d2;
-      --border-glow: rgba(157, 78, 221, 0.4);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-
-    body {
-      background-color: var(--bg-space);
-      background-image: 
-        radial-gradient(circle at 15% 25%, rgba(157, 78, 221, 0.18) 0%, transparent 45%),
-        radial-gradient(circle at 85% 75%, rgba(0, 245, 212, 0.12) 0%, transparent 45%);
-      color: var(--text-main);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      line-height: 1.6;
-    }
-
-    /* Top Navigation Bar */
-    header {
-      background: rgba(7, 9, 19, 0.92);
-      border-bottom: 1px solid var(--border-glow);
-      padding: 1rem 2rem;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      backdrop-filter: blur(8px);
-    }
-
-    nav {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .logo {
-      font-size: 1.3rem;
-      font-weight: 700;
-      color: var(--accent-cyan);
-      letter-spacing: 1px;
-    }
-
-    .nav-links {
-      list-style: none;
-      display: flex;
-      gap: 1.5rem;
-    }
-
-    .nav-links a {
-      color: var(--text-main);
-      text-decoration: none;
-      font-weight: 500;
-      transition: color 0.25s ease;
-    }
-
-    .nav-links a:hover,
-    .nav-links a.active {
-      color: var(--accent-cyan);
-    }
-
-    /* Main Content Container */
-    main {
-      max-width: 1100px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 3rem 1.5rem;
-      flex: 1;
-    }
-
-    /* Heading & Intro */
-    .page-header {
-      text-align: center;
-      margin-bottom: 2.5rem;
-    }
-
-    .page-header h1 {
-      font-size: 2.5rem;
-      margin-bottom: 0.75rem;
-      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .page-header p {
-      color: var(--text-muted);
-      max-width: 650px;
-      margin: 0 auto;
-      font-size: 1.05rem;
-    }
-
-    /* Filter Buttons */
-    .filter-bar {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 2.5rem;
-    }
-
-    .filter-btn {
-      background: var(--bg-nebula);
-      color: var(--text-main);
-      border: 1px solid var(--border-glow);
-      padding: 0.5rem 1.2rem;
-      border-radius: 20px;
-      cursor: pointer;
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: all 0.25s ease;
-    }
-
-    .filter-btn:hover,
-    .filter-btn.active {
-      background: var(--accent-purple-dark);
-      color: #ffffff;
-      border-color: var(--accent-cyan);
-      box-shadow: 0 0 12px rgba(157, 78, 221, 0.5);
-    }
-
-    /* Project Cards Grid */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.75rem;
-    }
-
-    .project-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-glow);
-      border-radius: 12px;
-      padding: 1.75rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .project-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 8px 25px rgba(157, 78, 221, 0.25);
-    }
-
-    .project-tag {
-      display: inline-block;
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--accent-cyan);
-      margin-bottom: 0.5rem;
-    }
-
-    .project-card h2 {
-      font-size: 1.35rem;
-      margin-bottom: 0.75rem;
-      color: #ffffff;
-    }
-
-    .project-card p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .project-link {
-      display: inline-block;
-      text-align: center;
-      text-decoration: none;
-      background: transparent;
-      color: var(--accent-cyan);
-      border: 1px solid var(--accent-cyan);
-      padding: 0.6rem 1.2rem;
-      border-radius: 6px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      transition: all 0.25s ease;
-    }
-
-    .project-link:hover {
-      background: var(--accent-cyan);
-      color: var(--bg-space);
-    }
-
-    /* Footer */
-    footer {
-      text-align: center;
-      padding: 1.5rem;
-      background: rgba(7, 9, 19, 0.95);
-      border-top: 1px solid var(--border-glow);
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      margin-top: 3rem;
-    }
-
-    footer a {
-      color: var(--accent-cyan);
-      text-decoration: none;
-    }
-
-    footer a:hover {
-      text-decoration: underline;
-    }
-
-    /* Responsive Adjustments */
-    @media (max-width: 600px) {
-      nav {
-        flex-direction: column;
-        gap: 0.75rem;
-      }
-      .page-header h1 {
-        font-size: 2rem;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <!-- Navigation Bar -->
   <header>
@@ -250,7 +22,7 @@
   </header>
 
   <!-- Main Content -->
-  <main>
+  <main id="main-content">
     <!-- Projects & Coursework Heading + Short Intro -->
     <section class="page-header">
       <h1>Projects & Coursework</h1>
@@ -261,10 +33,10 @@
 
     <!-- Project Filter Buttons -->
     <div class="filter-bar" role="group" aria-label="Filter projects by category">
-      <button type="button" class="filter-btn active" aria-pressed="true" onclick="filterProjects('all', this)">All Projects</button>
-      <button type="button" class="filter-btn" aria-pressed="false" onclick="filterProjects('capstone', this)">Capstone</button>
-      <button type="button" class="filter-btn" aria-pressed="false" onclick="filterProjects('html-css', this)">HTML & CSS</button>
-      <button type="button" class="filter-btn" aria-pressed="false" onclick="filterProjects('responsive', this)">Responsive Design</button>
+      <button type="button" class="filter-button active" aria-pressed="true">All Projects</button>
+      <button type="button" class="filter-button" aria-pressed="false">Capstone</button>
+      <button type="button" class="filter-button" aria-pressed="false">HTML & CSS</button>
+      <button type="button" class="filter-button" aria-pressed="false">Responsive Design</button>
     </div>
 
     <!-- Project Cards -->
@@ -313,34 +85,14 @@
       </article>
 
     </section>
+    <p id="filter-status" class="filter-status" aria-live="polite">Showing all 3 projects.</p>
   </main>
 
   <!-- Footer -->
   <footer>
     <p>&copy; 2026 My Portfolio | <a href="https://github.com/alilly-stack" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile @alilly-stack (opens in a new tab)">GitHub (@alilly-stack)</a></p>
   </footer>
-
-  <!-- Interactive Filter Script -->
-  <script>
-    function filterProjects(category, clickedBtn) {
-      const buttons = document.querySelectorAll('.filter-btn');
-      buttons.forEach(btn => {
-        btn.classList.remove('active');
-        btn.setAttribute('aria-pressed', 'false');
-      });
-      clickedBtn.classList.add('active');
-      clickedBtn.setAttribute('aria-pressed', 'true');
-
-      const cards = document.querySelectorAll('.project-card');
-      cards.forEach(card => {
-        if (category === 'all' || card.getAttribute('data-category') === category) {
-          card.style.display = 'flex';
-        } else {
-          card.style.display = 'none';
-        }
-      });
-    }
-  </script>
+  <script src="script.js" defer></script>
 
 </body>
 </html>

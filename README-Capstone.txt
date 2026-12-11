@@ -1,19 +1,20 @@
-CAPSTONE PORTFOLIO WEBSITE
+CAPSTONE PORTFOLIO - UPDATED
 
 Files:
 - index.html: home page
-- projects.html: project portfolio page
-- style.css: responsive galaxy-themed styling
-- script.js: mobile navigation and project filtering
+- projects.html: projects page with working category filters
+- style.css: shared galaxy theme, responsive layout, visible keyboard focus
+- script.js: project filter functionality
 
-To publish with GitHub Pages:
-1. Upload all five files to the root of your GitHub repository.
-2. Open Settings > Pages.
-3. Under Build and deployment, choose Deploy from a branch.
-4. Select branch main and folder /(root), then Save.
-5. Wait for GitHub Pages to publish the site.
+What changed based on peer review:
+- Added a visible keyboard focus indicator to navigation links, buttons, and project links.
+- Added a skip-to-main-content link for keyboard and screen-reader users.
+- Connected both pages to the shared style.css file.
+- Made the layout and project grid adapt to narrow screens, including 320px widths.
+- Connected the project filter buttons to script.js and added an accessible live status message.
+- Preserved the existing galaxy colors, page content, and project links.
 
-Before submitting:
-- Replace or personalize portfolio text as needed.
-- Test both pages on desktop and mobile.
-- Run the WAVE accessibility checker on both pages and fix any issues it reports.
+Upload all four website files to the root of the Capstone-Portfolio repository:
+index.html, projects.html, style.css, script.js
+
+After uploading, test the live site at 320px, 768px, and 1200px, tab through the links and filter buttons, and run WAVE on both pages. A previous WAVE report in the source ZIP was not treated as a verified report for these updated files.
