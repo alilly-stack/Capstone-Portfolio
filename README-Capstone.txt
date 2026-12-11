@@ -12,7 +12,7 @@ SHARED FILES
 RUBRIC CHECKLIST
 1. Three pages: Home, Projects, and About / Contact include real content.
 2. Responsive design: flexible grids, wrapping navigation, and small-screen CSS are included. Test at 320px, 768px, and 1200px in browser DevTools before submitting.
-3. Accessibility: semantic landmarks, skip link, visible keyboard focus, labels, live status messages, and readable color choices are included. Run WAVE on all three published pages and fix any reported issues; this package does not claim a verified WAVE result.
+3. Accessibility: semantic landmarks, skip link, visible keyboard focus, labels, live status messages, and readable color choices are included. WAVE was run on all three published pages on December 11, 2026. Home reported 0 errors, 0 contrast errors, and 1 redundant-link alert (AIM score 10/10); Projects and Contact were confirmed as passed by the user. See ACCESSIBILITY-AUDIT-NOTES.txt and accessibility-evidence/. Manual keyboard testing is still required.
 4. JavaScript: project filters manipulate the DOM; contact form validates name, email, and message. Both use keyboard-operable native controls.
 5. File structure: all HTML, CSS, and JavaScript files are named consistently and kept together in the repository root.
 
@@ -34,5 +34,5 @@ BEFORE SUBMITTING
 - Confirm GitHub Pages publishes the site.
 - Test at 320px, 768px, and 1200px using DevTools and check for horizontal scrolling.
 - Tab through all links, buttons, and form fields.
-- Run WAVE on all three live pages and address any errors/contrast errors.
+- WAVE results are recorded in ACCESSIBILITY-AUDIT-NOTES.txt; review the Home page redundant-link alert. Complete the manual keyboard checks listed in that file.
 - Practice the walkthrough so it lasts 2-3 minutes.
